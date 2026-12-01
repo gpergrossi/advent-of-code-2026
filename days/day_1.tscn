@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://c5iqn8q57ocxb"]
+
+[ext_resource type="Script" uid="uid://clhs1mo8oq2g5" path="res://days/day_1.gd" id="1_uakkg"]
+
+[node name="Day 1" type="Control" unique_id=979254658 node_paths=PackedStringArray("output_text_label")]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_uakkg")
+output_text_label = NodePath("ScrollContainer/OutputLabel")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=208392962]
+layout_mode = 0
+offset_left = 367.0
+offset_top = 171.0
+offset_right = 1885.0
+offset_bottom = 1045.0
+
+[node name="OutputLabel" type="RichTextLabel" parent="ScrollContainer" unique_id=1292830469]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+focus_mode = 2
+theme_override_font_sizes/normal_font_size = 48
+theme_override_font_sizes/bold_font_size = 48
+theme_override_font_sizes/bold_italics_font_size = 48
+theme_override_font_sizes/italics_font_size = 48
+theme_override_font_sizes/mono_font_size = 56
+bbcode_enabled = true
+text = "Day 1"
+fit_content = true
+autowrap_mode = 0
+context_menu_enabled = true
+horizontal_alignment = 1
+vertical_alignment = 1
+selection_enabled = true
