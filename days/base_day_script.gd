@@ -2,13 +2,7 @@
 class_name BaseDayScript extends Control
 
 @export var refresh_interval := 0.5
-@export var show_work := true:
-	set(sw):
-		if show_work != sw:
-			show_work = sw
-			if not _input_text.is_empty():
-				_dirty = true
-				_refresh_timer = 0.0
+@export var wrap_input := true
 
 var _input_text: String
 var _dirty := false
@@ -22,15 +16,15 @@ func on_input_changed(text: String) -> void:
 
 func _process(delta: float) -> void:
 	if _dirty and _refresh_timer <= 0:
-		print("Recomputing results...")
-		if self.has_method(&"compute_result"):
-			self.call_deferred(&"compute_result", _input_text)
-		else:
-			print("Error: using default result")
+		call_deferred(&"set_input", _input_text)
 		_dirty = false
 		_refresh_timer = refresh_interval
 	elif _refresh_timer > 0:
 		_refresh_timer -= delta
+
+
+func set_input(text: String) -> void:
+	print("Error: using default result")
 
 
 static func place_str(i: int) -> String:
@@ -72,6 +66,18 @@ static func parse_line_ints(lines: PackedStringArray) -> PackedInt32Array:
 				print("Warning: Line " + str(line_i) + " is empty!")
 		else:
 			print("Warning: Line " + str(line_i) + " has invalid integer string '" + line + "'")
+	return result
+
+
+static func parse_chars(lines: PackedStringArray, skip_whitespace := true) -> PackedStringArray:
+	var result := PackedStringArray()
+	for line in lines:
+		for i in range(line.length()):
+			var chr := line[i]
+			if skip_whitespace and " \r\n\t".contains(chr):
+				continue
+			if not chr.is_empty():
+				result.append(chr)
 	return result
 
 

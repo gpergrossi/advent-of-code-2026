@@ -1,21 +1,81 @@
 [gd_scene format=3 uid="uid://bj7b3uu3otqxf"]
 
 [ext_resource type="Script" uid="uid://cgexj2wure2ua" path="res://days/day_2.gd" id="1_3apuh"]
+[ext_resource type="Theme" uid="uid://b8yfee5nsspwl" path="res://main/main_theme.tres" id="2_emiro"]
+[ext_resource type="PackedScene" uid="uid://bvioufqndxb7a" path="res://parts/color_spinner.tscn" id="2_m61y1"]
+[ext_resource type="PackedScene" uid="uid://df2hubt3nriyv" path="res://parts/tick_controls.tscn" id="3_hybny"]
+[ext_resource type="StyleBox" uid="uid://mwkywm1k5m33" path="res://main/main_panel_output.tres" id="4_av83d"]
 
-[node name="Day 2" type="Control" unique_id=1881794828 node_paths=PackedStringArray("output_text_label")]
-layout_mode = 3
-anchors_preset = 0
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_klelf"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_gasi4"]
+
+[node name="Day 2" type="PanelContainer" unique_id=1645886632 node_paths=PackedStringArray("spinner_1", "tick_controls_1", "output_label_1", "spinner_2", "tick_controls_2", "output_label_2")]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme = ExtResource("2_emiro")
+theme_override_styles/panel = SubResource("StyleBoxEmpty_klelf")
 script = ExtResource("1_3apuh")
-output_text_label = NodePath("ScrollContainer/OutputLabel")
+spinner_1 = NodePath("ScrollContainer/PanelContainer2/MarginContainer/VBoxContainer/PanelContainer/Spinner1")
+tick_controls_1 = NodePath("ScrollContainer/PanelContainer2/MarginContainer/VBoxContainer/TickControls1")
+output_label_1 = NodePath("ScrollContainer/PanelContainer2/MarginContainer/VBoxContainer/OutputLabel1")
+spinner_2 = NodePath("ScrollContainer/PanelContainer2/MarginContainer/VBoxContainer/PanelContainer2/Spinner2")
+tick_controls_2 = NodePath("ScrollContainer/PanelContainer2/MarginContainer/VBoxContainer/TickControls2")
+output_label_2 = NodePath("ScrollContainer/PanelContainer2/MarginContainer/VBoxContainer/OutputLabel2")
 
 [node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=208392962]
-layout_mode = 0
-offset_left = 367.0
-offset_top = 171.0
-offset_right = 1885.0
-offset_bottom = 1045.0
+layout_mode = 2
+theme = ExtResource("2_emiro")
+horizontal_scroll_mode = 4
+vertical_scroll_mode = 4
+scroll_hint_mode = 3
 
-[node name="OutputLabel" type="RichTextLabel" parent="ScrollContainer" unique_id=1292830469]
+[node name="PanelContainer2" type="PanelContainer" parent="ScrollContainer" unique_id=1753159852]
+propagate_maximum_size = false
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxEmpty_gasi4")
+
+[node name="MarginContainer" type="MarginContainer" parent="ScrollContainer/PanelContainer2" unique_id=441784755]
+layout_mode = 2
+theme_override_constants/margin_top = 64
+theme_override_constants/margin_bottom = 64
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ScrollContainer/PanelContainer2/MarginContainer" unique_id=1328376774]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 16
+
+[node name="Label1" type="Label" parent="ScrollContainer/PanelContainer2/MarginContainer/VBoxContainer" unique_id=241689723]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+focus_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "Part 1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TickControls1" parent="ScrollContainer/PanelContainer2/MarginContainer/VBoxContainer" unique_id=1018846440 instance=ExtResource("3_hybny")]
+layout_mode = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="ScrollContainer/PanelContainer2/MarginContainer/VBoxContainer" unique_id=532516593]
+layout_mode = 2
+theme_override_styles/panel = ExtResource("4_av83d")
+
+[node name="Spinner1" parent="ScrollContainer/PanelContainer2/MarginContainer/VBoxContainer/PanelContainer" unique_id=641293117 instance=ExtResource("2_m61y1")]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="OutputLabel1" type="RichTextLabel" parent="ScrollContainer/PanelContainer2/MarginContainer/VBoxContainer" unique_id=909786982]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
@@ -26,7 +86,52 @@ theme_override_font_sizes/bold_italics_font_size = 48
 theme_override_font_sizes/italics_font_size = 48
 theme_override_font_sizes/mono_font_size = 56
 bbcode_enabled = true
-text = "Day 2"
+text = "Working..."
+fit_content = true
+autowrap_mode = 0
+context_menu_enabled = true
+horizontal_alignment = 1
+vertical_alignment = 1
+selection_enabled = true
+
+[node name="Spacer" type="Control" parent="ScrollContainer/PanelContainer2/MarginContainer/VBoxContainer" unique_id=1330407829]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+
+[node name="Label2" type="Label" parent="ScrollContainer/PanelContainer2/MarginContainer/VBoxContainer" unique_id=1627393977]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+focus_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "Part 2"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TickControls2" parent="ScrollContainer/PanelContainer2/MarginContainer/VBoxContainer" unique_id=477189758 instance=ExtResource("3_hybny")]
+layout_mode = 2
+
+[node name="PanelContainer2" type="PanelContainer" parent="ScrollContainer/PanelContainer2/MarginContainer/VBoxContainer" unique_id=2106340141]
+layout_mode = 2
+theme_override_styles/panel = ExtResource("4_av83d")
+
+[node name="Spinner2" parent="ScrollContainer/PanelContainer2/MarginContainer/VBoxContainer/PanelContainer2" unique_id=1926911500 instance=ExtResource("2_m61y1")]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="OutputLabel2" type="RichTextLabel" parent="ScrollContainer/PanelContainer2/MarginContainer/VBoxContainer" unique_id=792959835]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+focus_mode = 2
+theme_override_font_sizes/normal_font_size = 48
+theme_override_font_sizes/bold_font_size = 48
+theme_override_font_sizes/bold_italics_font_size = 48
+theme_override_font_sizes/italics_font_size = 48
+theme_override_font_sizes/mono_font_size = 56
+bbcode_enabled = true
+text = "Working..."
 fit_content = true
 autowrap_mode = 0
 context_menu_enabled = true

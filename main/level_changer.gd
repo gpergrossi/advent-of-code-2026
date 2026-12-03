@@ -104,20 +104,27 @@ func on_day_changed(new_day: int) -> bool:
 	
 	var scene := load(_curr_day_data.scene_path) as PackedScene
 	_curr_day_scene = scene.instantiate() as BaseDayScript
-	for child in output_container.get_children():
-		child.name = "_"+str(randi_range(0, 999999))
-		child.queue_free()
-	output_container.add_child(_curr_day_scene)
-	_curr_day_scene.owner = output_container.owner
+	if is_instance_valid(output_container):
+		for child in output_container.get_children():
+			child.name = "_"+str(randi_range(0, 999999))
+			child.queue_free()
+		output_container.add_child(_curr_day_scene)
+		_curr_day_scene.owner = output_container.owner
 	
-	button_left.disabled = not has_prev
-	button_right.disabled = not has_next
-	title_label.text = "Advent of Code 2026: December " + place_str(_curr_day_data.date)
+	if _curr_day_scene.wrap_input:
+		input_text.wrap_mode = TextEdit.LINE_WRAPPING_BOUNDARY 
+		input_text.autowrap_mode = TextServer.AUTOWRAP_ARBITRARY
+	else:
+		input_text.wrap_mode = TextEdit.LINE_WRAPPING_NONE
+	
+	if is_instance_valid(button_left): button_left.disabled = not has_prev
+	if is_instance_valid(button_right): button_right.disabled = not has_next
+	if is_instance_valid(title_label): title_label.text = "December " + place_str(_curr_day_data.date)
 	
 	var input_file := FileAccess.open(_curr_day_data.text_path, FileAccess.READ)
 	var text_input := input_file.get_as_text()
 	input_file.close()
-	input_text.text = text_input
+	if is_instance_valid(input_text): input_text.text = text_input
 	_curr_day_scene.on_input_changed(text_input)
 	
 	return next_i != curr_i

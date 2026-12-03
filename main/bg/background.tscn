@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cq7fl67232ahm"]
 
-[ext_resource type="Script" uid="uid://j66r475gd472" path="res://tree_scatterer.gd" id="1_6i7po"]
+[ext_resource type="Script" uid="uid://j66r475gd472" path="res://main/bg/tree_scatterer.gd" id="1_6i7po"]
 [ext_resource type="Texture2D" uid="uid://dfkdi47q4x8sm" path="res://images/trees/fir_5.png" id="2_e8087"]
 [ext_resource type="Texture2D" uid="uid://n6dw5hwitldr" path="res://images/trees/pine_5.png" id="3_b3bg0"]
 [ext_resource type="Texture2D" uid="uid://dlf2odu7thy8u" path="res://images/trees/fir_2.png" id="4_8umsc"]
@@ -11,14 +11,6 @@
 [ext_resource type="Texture2D" uid="uid://dog1wxklpb01q" path="res://images/trees/pine_1.png" id="9_nk35r"]
 [ext_resource type="Texture2D" uid="uid://jh1eq8nh07hx" path="res://images/trees/fir_1.png" id="10_rrgcq"]
 [ext_resource type="Texture2D" uid="uid://cmnv76ml7qjgf" path="res://images/trees/fir_3.png" id="11_bxuum"]
-[ext_resource type="Gradient" uid="uid://dnc8st4qu1xdr" path="res://sky_gradient.tres" id="12_e8087"]
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_e8087"]
-gradient = ExtResource("12_e8087")
-width = 4
-height = 255
-fill_from = Vector2(0, 1)
-fill_to = Vector2(0, 0)
 
 [sub_resource type="Gradient" id="Gradient_lquwl"]
 offsets = PackedFloat32Array(0, 0.43975905, 1)
@@ -41,18 +33,15 @@ offsets = PackedFloat32Array(0, 0.066, 0.132, 0.198, 0.264, 0.33, 0.396, 0.462, 
 colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0)
 
 [node name="Background" type="Node2D" unique_id=147749790]
-position = Vector2(960, 540)
 
-[node name="Gradient" type="Sprite2D" parent="." unique_id=1046700407]
-scale = Vector2(486, 4.3)
-texture = SubResource("GradientTexture2D_e8087")
+[node name="Camera2D" type="Camera2D" parent="." unique_id=2087251976]
 
 [node name="Stars" type="CPUParticles2D" parent="." unique_id=413349375]
 position = Vector2(0, -244.83)
 amount = 420
 texture = SubResource("GradientTexture2D_klelf")
 lifetime = 10.0
-preprocess = 20.0
+preprocess = 10.0
 randomness = 0.2
 emission_shape = 3
 emission_rect_extents = Vector2(960, 300)
@@ -60,9 +49,7 @@ gravity = Vector2(0, 0)
 scale_amount_min = 0.2
 scale_amount_max = 0.5
 scale_amount_curve = SubResource("Curve_klelf")
-
-[node name="Camera2D" type="Camera2D" parent="." unique_id=1647709883]
-limit_enabled = false
+color = Color(1, 1, 0.6509804, 1)
 
 [node name="Trees BG" type="Node2D" parent="." unique_id=1563597460 node_paths=PackedStringArray("region_node")]
 position = Vector2(-978, 366)
@@ -1117,5 +1104,3 @@ scale_amount_min = 0.2
 scale_amount_max = 0.4
 color = Color(1, 1, 1, 0.4862745)
 color_ramp = SubResource("Gradient_6i7po")
-
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1205942289]
