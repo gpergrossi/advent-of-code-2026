@@ -35,23 +35,6 @@ static func place_str(i: int) -> String:
 		_: return str(i) + "th"
 
 
-static func thousands_sep(numr, prefix=''):
-	var number := int(numr)
-	var negative := false
-	if number < 0:
-		number = -number
-		negative = true
-	var string = str(number)
-	var mod := string.length() % 3
-	var result := ""
-	for i in range(0, string.length()):
-		if i != 0 && i % 3 == mod:
-			result += ","
-		result += string[i]
-	if negative: return '-' + prefix + result
-	return prefix + result
-
-
 static func parse_line_ints(lines: PackedStringArray) -> PackedInt32Array:
 	var result := PackedInt32Array()
 	var line_i := 0
@@ -105,3 +88,7 @@ static func value_sorter(dict: Dictionary, default_value: float) -> Callable:
 		if valx < valy: return true
 		return false
 	return sort
+
+
+static func parse_tiles(text: String, blank_char := "") -> TileGrid:
+	return TileGrid.new(text, blank_char)

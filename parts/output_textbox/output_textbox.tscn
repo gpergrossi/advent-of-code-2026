@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://bmcgfuywwpa1f"]
+
+[ext_resource type="Theme" uid="uid://b8yfee5nsspwl" path="res://assets/themes/main_theme.tres" id="1_exoah"]
+[ext_resource type="Script" uid="uid://d08gw8l68srcf" path="res://parts/output_textbox/output_textbox.gd" id="1_u6s7t"]
+
+[node name="OutputTextbox1" type="RichTextLabel" unique_id=1808068839]
+clip_contents = false
+size_flags_horizontal = 4
+size_flags_vertical = 6
+focus_mode = 2
+theme = ExtResource("1_exoah")
+theme_override_font_sizes/normal_font_size = 48
+theme_override_font_sizes/bold_font_size = 48
+theme_override_font_sizes/bold_italics_font_size = 48
+theme_override_font_sizes/italics_font_size = 48
+theme_override_font_sizes/mono_font_size = 56
+bbcode_enabled = true
+text = "Working..."
+fit_content = true
+autowrap_mode = 0
+context_menu_enabled = true
+horizontal_alignment = 1
+vertical_alignment = 1
+threaded = true
+selection_enabled = true
+script = ExtResource("1_u6s7t")

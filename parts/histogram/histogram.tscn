@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://dpe5hx5ksaf35"]
+
+[ext_resource type="Script" uid="uid://bh5oe5crd3ssl" path="res://parts/histogram/histogram.gd" id="1_ni4hk"]
+[ext_resource type="Script" uid="uid://ddk58wfhmd0el" path="res://parts/histogram/histograph.gd" id="2_ffme1"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ni4hk"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.1, 0.1, 0.1, 0.6)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+corner_detail = 5
+
+[sub_resource type="Gradient" id="Gradient_vvskp"]
+interpolation_color_space = 2
+colors = PackedColorArray(0.18, 0.18, 1, 0.78431374, 0, 0.5, 0.5, 0.78431374)
+metadata/_snap_enabled = true
+
+[sub_resource type="Gradient" id="Gradient_5bp60"]
+
+[node name="Histogram" type="PanelContainer" unique_id=608262926 node_paths=PackedStringArray("histograph")]
+custom_minimum_size = Vector2(800, 300)
+custom_maximum_size = Vector2(800, 300)
+offset_right = 700.0
+offset_bottom = 341.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_ni4hk")
+script = ExtResource("1_ni4hk")
+histograph = NodePath("MarginContainer/HistoGraph")
+dataset = PackedFloat32Array(0.485, 0.42, 0.23, 0.165, 0.72, 0.055, 1.615, 0.07, 2.65, 0.14, 1.055, 0.72, 1.805, 1.32, 2.105, 9.155, 3.06, 5.655, 4.16, 0.455, -2.78, -7.21, 1.24, -2.29, -3.54, -1.95, 0)
+bucket_size = 0.17
+sort_by_count = true
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1137319090]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="HistoGraph" type="ColorRect" parent="MarginContainer" unique_id=1317183606]
+layout_mode = 2
+color = Color(0, 0, 0, 0)
+script = ExtResource("2_ffme1")
+buckets = PackedFloat64Array(0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.4, 0.4, 0.6, 1)
+gap = 0
+bar_gradient = SubResource("Gradient_vvskp")
+outline_gradient = SubResource("Gradient_5bp60")
+chase_rate = 1.5

@@ -1,0 +1,146 @@
+[gd_scene format=3 uid="uid://df2hubt3nriyv"]
+
+[ext_resource type="Script" uid="uid://fujx87fj6s6l" path="res://parts/tick_controls/tick_controls.gd" id="1_kac5g"]
+[ext_resource type="Theme" uid="uid://b8yfee5nsspwl" path="res://assets/themes/main_theme.tres" id="1_mnd4q"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_emiro"]
+bg_color = Color(0.04349999, 0.072258346, 0.29, 0.78431374)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.123200014, 0.17416006, 0.56, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hybny"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.41675407, 8.4830447e-07, 2.1658838e-07, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="TickControls" type="PanelContainer" unique_id=1018846440 node_paths=PackedStringArray("label", "progress_bar", "progress_label", "error_bg", "btn_rewind", "btn_play", "btn_skip", "tick_slider", "tick_label")]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -249.0
+offset_top = -41.5
+offset_right = 249.0
+offset_bottom = 41.5
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 6
+size_flags_vertical = 6
+theme = ExtResource("1_mnd4q")
+theme_override_styles/panel = SubResource("StyleBoxFlat_emiro")
+script = ExtResource("1_kac5g")
+label = NodePath("Margin/VBoxContainer/HBox/Label")
+progress_bar = NodePath("Margin/VBoxContainer/HBox/Margin/ProgressBar")
+progress_label = NodePath("Margin/VBoxContainer/HBox/Margin/ProgressLabel")
+error_bg = NodePath("Margin/VBoxContainer/HBox/Margin/ErrorBG")
+btn_rewind = NodePath("Margin/VBoxContainer/HBox/ButtonRewind")
+btn_play = NodePath("Margin/VBoxContainer/HBox/ButtonPlay")
+btn_skip = NodePath("Margin/VBoxContainer/HBox/ButtonSkip")
+tick_slider = NodePath("Margin/VBoxContainer/HBoxContainer/SliderTickSpeed")
+tick_label = NodePath("Margin/VBoxContainer/HBoxContainer/LabelTickSpeed")
+
+[node name="Margin" type="MarginContainer" parent="." unique_id=405905826]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Margin" unique_id=305563308]
+layout_mode = 2
+
+[node name="HBox" type="HBoxContainer" parent="Margin/VBoxContainer" unique_id=1389304567]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Margin/VBoxContainer/HBox" unique_id=1448594924]
+layout_mode = 2
+text = "Part 1"
+
+[node name="Spacer" type="Control" parent="Margin/VBoxContainer/HBox" unique_id=1431692390]
+layout_mode = 2
+
+[node name="Margin" type="MarginContainer" parent="Margin/VBoxContainer/HBox" unique_id=1210073823]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 0
+theme_override_constants/margin_bottom = 0
+
+[node name="ProgressBar" type="ProgressBar" parent="Margin/VBoxContainer/HBox/Margin" unique_id=2084830870]
+layout_mode = 2
+size_flags_vertical = 1
+show_percentage = false
+
+[node name="ErrorBG" type="Panel" parent="Margin/VBoxContainer/HBox/Margin" unique_id=731202187]
+visible = false
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hybny")
+
+[node name="ProgressLabel" type="Label" parent="Margin/VBoxContainer/HBox/Margin" unique_id=409759019]
+layout_mode = 2
+size_flags_vertical = 1
+text = "Waiting for input..."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Spacer2" type="Control" parent="Margin/VBoxContainer/HBox" unique_id=366672842]
+layout_mode = 2
+
+[node name="ButtonRewind" type="Button" parent="Margin/VBoxContainer/HBox" unique_id=1424944344]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+disabled = true
+text = "◀❚"
+
+[node name="ButtonPlay" type="Button" parent="Margin/VBoxContainer/HBox" unique_id=1196129197]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+disabled = true
+text = "▶"
+
+[node name="ButtonSkip" type="Button" parent="Margin/VBoxContainer/HBox" unique_id=2090354638]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+disabled = true
+text = "❚▶"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Margin/VBoxContainer" unique_id=658231598]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="Spacer" type="Control" parent="Margin/VBoxContainer/HBoxContainer" unique_id=557098792]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+
+[node name="LabelTick" type="Label" parent="Margin/VBoxContainer/HBoxContainer" unique_id=632790089]
+layout_mode = 2
+text = "Tick Speed: "
+
+[node name="SliderTickSpeed" type="HSlider" parent="Margin/VBoxContainer/HBoxContainer" unique_id=1978275456]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+size_flags_vertical = 4
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 2)
+max_value = 13.0
+rounded = true
+tick_count = 14
+ticks_on_borders = true
+ticks_position = 3
+
+[node name="LabelTickSpeed" type="Label" parent="Margin/VBoxContainer/HBoxContainer" unique_id=1174701267]
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+text = "1 Hz"

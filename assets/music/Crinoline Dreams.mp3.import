@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://qqmkelyvntnu"
+path="res://.godot/imported/Crinoline Dreams.mp3-beed705ea0e8209b67e7ff769e459b4e.mp3str"
+
+[deps]
+
+source_file="res://assets/music/Crinoline Dreams.mp3"
+dest_files=["res://.godot/imported/Crinoline Dreams.mp3-beed705ea0e8209b67e7ff769e459b4e.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

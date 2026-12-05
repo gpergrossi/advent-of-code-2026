@@ -1,12 +1,14 @@
 [gd_scene format=3 uid="uid://c5iqn8q57ocxb"]
 
-[ext_resource type="Theme" uid="uid://b8yfee5nsspwl" path="res://main/main_theme.tres" id="1_nph7d"]
+[ext_resource type="Theme" uid="uid://b8yfee5nsspwl" path="res://assets/themes/main_theme.tres" id="1_nph7d"]
 [ext_resource type="Script" uid="uid://clhs1mo8oq2g5" path="res://days/day_1.gd" id="1_uakkg"]
-[ext_resource type="PackedScene" uid="uid://dpe5hx5ksaf35" path="res://parts/histogram.tscn" id="2_4yfdk"]
+[ext_resource type="PackedScene" uid="uid://dpe5hx5ksaf35" path="res://parts/histogram/histogram.tscn" id="2_4yfdk"]
+[ext_resource type="PackedScene" uid="uid://cwtewno8m0xbs" path="res://parts/workspace/workspace.tscn" id="3_o2i76"]
+[ext_resource type="PackedScene" uid="uid://bmcgfuywwpa1f" path="res://parts/output_textbox/output_textbox.tscn" id="5_c34iy"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_uakkg"]
 
-[node name="Day 1" type="PanelContainer" unique_id=236357629 node_paths=PackedStringArray("histogram", "output_text_label")]
+[node name="Day 1" type="PanelContainer" unique_id=236357629 node_paths=PackedStringArray("workspace")]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -17,8 +19,7 @@ size_flags_vertical = 3
 theme = ExtResource("1_nph7d")
 theme_override_styles/panel = SubResource("StyleBoxEmpty_uakkg")
 script = ExtResource("1_uakkg")
-histogram = NodePath("ScrollContainer/MarginContainer/VBoxContainer/Histogram")
-output_text_label = NodePath("ScrollContainer/MarginContainer/VBoxContainer/OutputLabel")
+workspace = NodePath("ScrollContainer/MarginContainer/Workspace")
 
 [node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=208392962]
 layout_mode = 2
@@ -33,37 +34,23 @@ size_flags_vertical = 6
 theme_override_constants/margin_top = 64
 theme_override_constants/margin_bottom = 64
 
-[node name="VBoxContainer" type="VBoxContainer" parent="ScrollContainer/MarginContainer" unique_id=1547146216]
+[node name="Workspace" parent="ScrollContainer/MarginContainer" unique_id=700018307 instance=ExtResource("3_o2i76")]
 layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-theme_override_constants/separation = 64
-alignment = 1
 
-[node name="Label" type="Label" parent="ScrollContainer/MarginContainer/VBoxContainer" unique_id=1103268381]
+[node name="LabelHistogram" parent="ScrollContainer/MarginContainer/Workspace" unique_id=1808068839 instance=ExtResource("5_c34iy")]
 layout_mode = 2
-size_flags_horizontal = 4
-theme_override_font_sizes/font_size = 48
 text = "Histogram"
 
-[node name="Histogram" parent="ScrollContainer/MarginContainer/VBoxContainer" unique_id=608262926 instance=ExtResource("2_4yfdk")]
+[node name="Histogram" parent="ScrollContainer/MarginContainer/Workspace" unique_id=608262926 instance=ExtResource("2_4yfdk")]
+custom_minimum_size = Vector2(500, 300)
+custom_maximum_size = Vector2(500, 300)
 layout_mode = 2
 size_flags_horizontal = 4
 
-[node name="OutputLabel" type="RichTextLabel" parent="ScrollContainer/MarginContainer/VBoxContainer" unique_id=1292830469]
+[node name="OutputTextbox1" parent="ScrollContainer/MarginContainer/Workspace" unique_id=496370456 instance=ExtResource("5_c34iy")]
 layout_mode = 2
-size_flags_horizontal = 3
-focus_mode = 2
-theme_override_font_sizes/normal_font_size = 48
-theme_override_font_sizes/bold_font_size = 48
-theme_override_font_sizes/bold_italics_font_size = 48
-theme_override_font_sizes/italics_font_size = 48
-theme_override_font_sizes/mono_font_size = 56
-bbcode_enabled = true
 text = "Day 1"
-fit_content = true
-autowrap_mode = 0
-context_menu_enabled = true
-horizontal_alignment = 1
-vertical_alignment = 1
-selection_enabled = true
+
+[node name="OutputTextbox2" parent="ScrollContainer/MarginContainer/Workspace" unique_id=714100033 instance=ExtResource("5_c34iy")]
+layout_mode = 2
+text = ""

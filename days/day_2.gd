@@ -1,12 +1,16 @@
 @tool class_name Day2 extends BaseDayScript
 
-@export var spinner_1: ColorSpinner
 @export var tick_controls_1: TickControls
-@export var output_label_1: RichTextLabel
-
-@export var spinner_2: ColorSpinner
 @export var tick_controls_2: TickControls
-@export var output_label_2: RichTextLabel
+
+@export var workspace_1: Workspace
+@export var workspace_2: Workspace
+
+var spinner_1: ColorSpinner
+var spinner_2: ColorSpinner
+
+var text_handle_1: Workspace.TextHandle
+var text_handle_2: Workspace.TextHandle
 
 var ints := PackedInt32Array()
 var sorted_ints := PackedInt32Array()
@@ -16,8 +20,10 @@ var part2_pos := 0
 
 func _ready() -> void:
 	if not Engine.is_editor_hint():
-		output_label_1.text = ""
-		output_label_2.text = ""
+		workspace_1.clear()
+		spinner_1 = workspace_1.append_color_spinner()
+		workspace_2.clear()
+		spinner_2 = workspace_2.append_color_spinner()
 
 
 func set_input(text: String) -> void:
@@ -72,8 +78,16 @@ func custom_sorter(a: int, b: int) -> bool:
 
 
 func _on_reset_1() -> void:
-	output_label_1.text = ""
+	workspace_1.clear()
+	spinner_1 = workspace_1.append_color_spinner()
+	text_handle_1 = null
 	part1_pos = 0
+
+func _on_reset_2() -> void:
+	workspace_2.clear()
+	spinner_2 = workspace_2.append_color_spinner()
+	text_handle_2 = null
+	part2_pos = 0
 
 func _on_tick_1(i: int) -> void:
 	var next := ints[i]
@@ -84,16 +98,15 @@ func _on_tick_1(i: int) -> void:
 	else:
 		advance = next + 6 - color
 	part1_pos += advance
-	output_label_1.text = "[color=557]" + "ROYGBV".substr(color,1) + "→" + "ROYGBV".substr(next,1) + \
-		" = +" + str(advance) + " (" + str(part1_pos) + " total)[/color]\n" + "...".substr(0, (i % 3) + 1)
+	
+	if text_handle_1 == null or not text_handle_1.is_valid():
+		text_handle_1 = workspace_1.append_text_work("")
+	text_handle_1.set_text(
+		"ROYGBV".substr(color,1) + "→" + "ROYGBV".substr(next,1) +
+		" = +" + str(advance) + " (" + str(part1_pos) + " total)\n" +
+		"...".substr(0, (i % 3) + 1)
+	)
 	spinner_1.spin(advance)
-
-func _on_complete_1() -> void:
-	output_label_1.text = "[color=CCC]Answer 1:[/color]  [color=FFF][code]" + str(thousands_sep(part1_pos)) + "[/code][/color]"
-
-func _on_reset_2() -> void:
-	output_label_2.text = ""
-	part2_pos = 0
 
 func _on_tick_2(i: int) -> void:
 	var next := sorted_ints[i]
@@ -104,9 +117,20 @@ func _on_tick_2(i: int) -> void:
 	else:
 		advance = next + 6 - color
 	part2_pos += advance
-	output_label_2.text = "[color=557]" + "ROYGBV".substr(color,1) + "→" + "ROYGBV".substr(next,1) + \
-		" = +" + str(advance) + " (" + str(part1_pos) + " total)[/color]\n" + "...".substr(0, (i % 3) + 1)
+	
+	if text_handle_2 == null or not text_handle_2.is_valid():
+		text_handle_2 = workspace_2.append_text_work("")
+	text_handle_2.set_text(
+		"ROYGBV".substr(color,1) + "→" + "ROYGBV".substr(next,1) +
+		" = +" + str(advance) + " (" + str(part1_pos) + " total)\n" +
+		"...".substr(0, (i % 3) + 1)
+	)
 	spinner_2.spin(advance)
 
+func _on_complete_1() -> void:
+	workspace_1.append_text_answer_label("Answer 1:  ")
+	workspace_1.append_text_answer_value(str(TextUtils.comma_separated_int(part1_pos)))
+
 func _on_complete_2() -> void:
-	output_label_2.text = "[color=CCC]Answer 2:[/color]  [color=FFF][code]" + str(thousands_sep(part2_pos)) + "[/code][/color]"
+	workspace_2.append_text_answer_label("Answer 2:  ")
+	workspace_2.append_text_answer_value(str(TextUtils.comma_separated_int(part2_pos)))

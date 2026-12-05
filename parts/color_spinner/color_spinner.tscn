@@ -1,0 +1,286 @@
+[gd_scene format=3 uid="uid://bvioufqndxb7a"]
+
+[ext_resource type="Gradient" uid="uid://dwha3xxna8m6" path="res://parts/color_spinner/color_spinner_gradient.tres" id="1_fxfhd"]
+[ext_resource type="Script" uid="uid://bfmnm4wl6pu6l" path="res://parts/color_spinner/color_spinner.gd" id="1_h5vb1"]
+[ext_resource type="Gradient" uid="uid://chfvmoumqixfw" path="res://parts/color_spinner/color_spinner_gradient_blur.tres" id="2_h5vb1"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gasi4"]
+resource_local_to_scene = true
+bg_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 2000
+corner_radius_top_right = 2000
+corner_radius_bottom_right = 2000
+corner_radius_bottom_left = 2000
+corner_detail = 20
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_hybny"]
+gradient = ExtResource("1_fxfhd")
+width = 1200
+height = 1200
+fill = 3
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_klelf"]
+gradient = ExtResource("2_h5vb1")
+width = 512
+height = 512
+fill = 3
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_iege8"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 9999
+corner_radius_bottom_left = 9999
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h5vb1"]
+draw_center = false
+border_width_left = 16
+border_width_top = 16
+border_width_right = 16
+border_width_bottom = 16
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 9999
+corner_radius_top_right = 9999
+corner_radius_bottom_right = 9999
+corner_radius_bottom_left = 9999
+corner_detail = 20
+
+[node name="Spinner1" type="MarginContainer" unique_id=641293117 node_paths=PackedStringArray("spin_me", "sub_view", "sub_view_cont", "wheel", "label_arms", "label_labels", "color_wheel_slow", "color_wheel_fast", "arrow_rect", "arrow_head", "outline")]
+custom_minimum_size = Vector2(400, 400)
+custom_maximum_size = Vector2(400, 400)
+offset_right = 400.0
+offset_bottom = 400.0
+script = ExtResource("1_h5vb1")
+stiffness = 5.0
+spin_me = NodePath("Origin/SpinMe")
+sub_view = NodePath("Origin/SpinMe/SubViewCont/SubViewport")
+sub_view_cont = NodePath("Origin/SpinMe/SubViewCont")
+wheel = NodePath("Origin/SpinMe/SubViewCont/SubViewport/Cutout Circle/Wheel")
+label_arms = [NodePath("Origin/SpinMe/SubViewCont/SubViewport/Cutout Circle/Wheel/LabelArm1"), NodePath("Origin/SpinMe/SubViewCont/SubViewport/Cutout Circle/Wheel/LabelArm2"), NodePath("Origin/SpinMe/SubViewCont/SubViewport/Cutout Circle/Wheel/LabelArm3"), NodePath("Origin/SpinMe/SubViewCont/SubViewport/Cutout Circle/Wheel/LabelArm4"), NodePath("Origin/SpinMe/SubViewCont/SubViewport/Cutout Circle/Wheel/LabelArm5"), NodePath("Origin/SpinMe/SubViewCont/SubViewport/Cutout Circle/Wheel/LabelArm6")]
+label_labels = [NodePath("Origin/SpinMe/SubViewCont/SubViewport/Cutout Circle/Wheel/LabelArm1/LabelR"), NodePath("Origin/SpinMe/SubViewCont/SubViewport/Cutout Circle/Wheel/LabelArm2/LabelO"), NodePath("Origin/SpinMe/SubViewCont/SubViewport/Cutout Circle/Wheel/LabelArm3/LabelY"), NodePath("Origin/SpinMe/SubViewCont/SubViewport/Cutout Circle/Wheel/LabelArm4/LabelG"), NodePath("Origin/SpinMe/SubViewCont/SubViewport/Cutout Circle/Wheel/LabelArm5/LabelB"), NodePath("Origin/SpinMe/SubViewCont/SubViewport/Cutout Circle/Wheel/LabelArm6/LabelV")]
+color_wheel_slow = NodePath("Origin/SpinMe/SubViewCont/SubViewport/Cutout Circle/Wheel/ColorGradientSlow")
+color_wheel_fast = NodePath("Origin/SpinMe/SubViewCont/SubViewport/Cutout Circle/Wheel/ColorGradientFast")
+arrow_rect = NodePath("Arrow/ArrowRect")
+arrow_head = NodePath("Arrow/ArrowHead")
+outline = NodePath("Outline")
+
+[node name="Origin" type="Control" parent="." unique_id=103938950]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="SpinMe" type="Control" parent="Origin" unique_id=1916804648]
+anchors_preset = 0
+offset_left = -184.0
+offset_top = -184.0
+offset_right = 184.0
+offset_bottom = 184.0
+pivot_offset = Vector2(184, 184)
+
+[node name="SubViewCont" type="SubViewportContainer" parent="Origin/SpinMe" unique_id=383418793]
+layout_mode = 0
+offset_right = 368.0
+offset_bottom = 368.0
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="Origin/SpinMe/SubViewCont" unique_id=776510039]
+editor_description = "Note: This sub viewport is necessary for allowing the spinner to exist inside another clipping shape. It bakes the spinner to a texture and only updates when switching to/from the fast, blurred version of the gradient."
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(368, 368)
+render_target_update_mode = 1
+
+[node name="Cutout Circle" type="PanelContainer" parent="Origin/SpinMe/SubViewCont/SubViewport" unique_id=1027581470]
+clip_children = 2
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_gasi4")
+
+[node name="Wheel" type="Control" parent="Origin/SpinMe/SubViewCont/SubViewport/Cutout Circle" unique_id=24620506]
+layout_mode = 2
+
+[node name="ColorGradientSlow" type="TextureRect" parent="Origin/SpinMe/SubViewCont/SubViewport/Cutout Circle/Wheel" unique_id=1315212184]
+self_modulate = Color(0.8862616, 0.88626146, 0.8862615, 1)
+layout_mode = 0
+offset_right = 368.0
+offset_bottom = 368.0
+rotation = -0.2617994
+pivot_offset = Vector2(184, 184)
+texture = SubResource("GradientTexture2D_hybny")
+expand_mode = 1
+stretch_mode = 4
+flip_v = true
+
+[node name="ColorGradientFast" type="TextureRect" parent="Origin/SpinMe/SubViewCont/SubViewport/Cutout Circle/Wheel" unique_id=1480745629]
+visible = false
+self_modulate = Color(0.8862616, 0.88626146, 0.8862615, 1)
+layout_mode = 0
+offset_right = 368.0
+offset_bottom = 368.0
+pivot_offset = Vector2(184, 184)
+texture = SubResource("GradientTexture2D_klelf")
+expand_mode = 1
+stretch_mode = 4
+flip_v = true
+
+[node name="LabelArm1" type="Control" parent="Origin/SpinMe/SubViewCont/SubViewport/Cutout Circle/Wheel" unique_id=248579758]
+anchors_preset = 0
+offset_left = 184.0
+offset_top = 184.0
+offset_right = 184.0
+offset_bottom = 184.0
+
+[node name="LabelR" type="Label" parent="Origin/SpinMe/SubViewCont/SubViewport/Cutout Circle/Wheel/LabelArm1" unique_id=521271495]
+layout_mode = 0
+offset_left = 113.2
+offset_top = -36.8
+offset_right = 186.79999
+offset_bottom = 36.8
+pivot_offset = Vector2(36.8, 36.8)
+theme_override_colors/font_color = Color(0, 0, 0, 0.64705884)
+theme_override_font_sizes/font_size = 36
+text = "R"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LabelArm2" type="Control" parent="Origin/SpinMe/SubViewCont/SubViewport/Cutout Circle/Wheel" unique_id=1981699004]
+anchors_preset = 0
+offset_left = 184.0
+offset_top = 184.0
+offset_right = 184.0
+offset_bottom = 184.0
+rotation = 5.2359877
+
+[node name="LabelO" type="Label" parent="Origin/SpinMe/SubViewCont/SubViewport/Cutout Circle/Wheel/LabelArm2" unique_id=1600541287]
+layout_mode = 0
+offset_left = 113.2
+offset_top = -36.8
+offset_right = 186.79999
+offset_bottom = 36.8
+pivot_offset = Vector2(36.8, 36.8)
+theme_override_colors/font_color = Color(0, 0, 0, 0.64705884)
+theme_override_font_sizes/font_size = 36
+text = "O"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LabelArm3" type="Control" parent="Origin/SpinMe/SubViewCont/SubViewport/Cutout Circle/Wheel" unique_id=40791405]
+anchors_preset = 0
+offset_left = 184.0
+offset_top = 184.0
+offset_right = 184.0
+offset_bottom = 184.0
+rotation = 4.1887903
+
+[node name="LabelY" type="Label" parent="Origin/SpinMe/SubViewCont/SubViewport/Cutout Circle/Wheel/LabelArm3" unique_id=917580290]
+layout_mode = 0
+offset_left = 113.2
+offset_top = -36.8
+offset_right = 186.79999
+offset_bottom = 36.8
+pivot_offset = Vector2(36.8, 36.8)
+theme_override_colors/font_color = Color(0, 0, 0, 0.64705884)
+theme_override_font_sizes/font_size = 36
+text = "Y"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LabelArm4" type="Control" parent="Origin/SpinMe/SubViewCont/SubViewport/Cutout Circle/Wheel" unique_id=1996781013]
+anchors_preset = 0
+offset_left = 184.0
+offset_top = 184.0
+offset_right = 184.0
+offset_bottom = 184.0
+rotation = 3.1415927
+
+[node name="LabelG" type="Label" parent="Origin/SpinMe/SubViewCont/SubViewport/Cutout Circle/Wheel/LabelArm4" unique_id=1606743179]
+layout_mode = 0
+offset_left = 113.2
+offset_top = -36.8
+offset_right = 186.79999
+offset_bottom = 36.8
+pivot_offset = Vector2(36.8, 36.8)
+theme_override_colors/font_color = Color(0, 0, 0, 0.64705884)
+theme_override_font_sizes/font_size = 36
+text = "G"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LabelArm5" type="Control" parent="Origin/SpinMe/SubViewCont/SubViewport/Cutout Circle/Wheel" unique_id=28691502]
+anchors_preset = 0
+offset_left = 184.0
+offset_top = 184.0
+offset_right = 184.0
+offset_bottom = 184.0
+rotation = 2.0943952
+
+[node name="LabelB" type="Label" parent="Origin/SpinMe/SubViewCont/SubViewport/Cutout Circle/Wheel/LabelArm5" unique_id=1286822299]
+layout_mode = 0
+offset_left = 113.2
+offset_top = -36.8
+offset_right = 186.79999
+offset_bottom = 36.8
+pivot_offset = Vector2(36.8, 36.8)
+theme_override_colors/font_color = Color(0, 0, 0, 0.64705884)
+theme_override_font_sizes/font_size = 36
+text = "B"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LabelArm6" type="Control" parent="Origin/SpinMe/SubViewCont/SubViewport/Cutout Circle/Wheel" unique_id=18270791]
+anchors_preset = 0
+offset_left = 184.0
+offset_top = 184.0
+offset_right = 184.0
+offset_bottom = 184.0
+rotation = 1.0471976
+
+[node name="LabelV" type="Label" parent="Origin/SpinMe/SubViewCont/SubViewport/Cutout Circle/Wheel/LabelArm6" unique_id=193157495]
+layout_mode = 0
+offset_left = 113.2
+offset_top = -36.8
+offset_right = 186.79999
+offset_bottom = 36.8
+pivot_offset = Vector2(36.8, 36.8)
+theme_override_colors/font_color = Color(0, 0, 0, 0.64705884)
+theme_override_font_sizes/font_size = 36
+text = "V"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Arrow" type="Control" parent="." unique_id=1366301302]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="ArrowRect" type="Panel" parent="Arrow" unique_id=1989721645]
+layout_mode = 0
+offset_left = -7.5000005
+offset_top = -7.5000005
+offset_right = 92.5
+offset_bottom = 7.5000005
+theme_override_styles/panel = SubResource("StyleBoxFlat_iege8")
+
+[node name="ArrowHead" type="Label" parent="Arrow" unique_id=440592852]
+layout_mode = 0
+offset_left = 64.0
+offset_top = -53.0
+offset_right = 136.0
+offset_bottom = 47.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 72
+text = "➤"
+
+[node name="Outline" type="Panel" parent="." unique_id=1550333258]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_h5vb1")

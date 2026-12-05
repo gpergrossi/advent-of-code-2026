@@ -1,0 +1,10 @@
+[gd_resource type="GradientTexture2D" format=3 uid="uid://cnrq35ghyx0ps"]
+
+[ext_resource type="Gradient" uid="uid://dnc8st4qu1xdr" path="res://parts/background/sky_gradient.tres" id="1_cxhkw"]
+
+[resource]
+gradient = ExtResource("1_cxhkw")
+width = 4
+height = 255
+fill_from = Vector2(0, 1)
+fill_to = Vector2(0, 0)
