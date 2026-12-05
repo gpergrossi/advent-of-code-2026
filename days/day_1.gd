@@ -3,6 +3,7 @@
 @export var workspace: Workspace
 
 func set_input(text: String) -> void:
+	if Engine.is_editor_hint(): return
 	workspace.clear()
 	
 	workspace.append_text_title("Histogram")

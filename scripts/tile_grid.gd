@@ -61,3 +61,13 @@ func get_tile_color(id: int) -> Color:
 func set_tile_color(id: int, color: Color) -> void:
 	if id < 0 or id >= tile_chars.size(): return
 	tile_colors[id] = color
+
+func find_tiles(id: int) -> Dictionary[Vector2i, bool]:
+	var result: Dictionary[Vector2i, bool] = {}
+	var i := 0
+	for y in range(size.y):
+		for x in range(size.x):
+			if data[i] == id:
+				result[Vector2i(x,y)] = true
+			i += 1
+	return result

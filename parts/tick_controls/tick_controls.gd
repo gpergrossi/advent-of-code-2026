@@ -43,7 +43,7 @@ var _timer := 0.0
 var _tick_speed: int = 1
 var _time_per_tick: float = 1.0
 const TICK_SPEEDS: PackedInt32Array = [
-	1, 2, 5, 10, 50, 100, 500, 1000, 2000, 5000, 10000, 20000, 50000, 100000
+	1, 2, 5, 10, 50, 100, 500, 1000, 2000, 5000, 10000, 20000, 50000, 100000, 200000, 500000, 1000000
 ]
 const MAX_MS_PER_FRAME = 1000
 
@@ -83,7 +83,7 @@ func _process(delta: float) -> void:
 
 func _on_slider_change(val: float) -> void:
 	if not is_node_ready(): return
-	var slider_index := clampi(roundi(val), 0, 13)
+	var slider_index := clampi(roundi(val), 0, 16)
 	_tick_speed = TICK_SPEEDS[slider_index]
 	_time_per_tick = 1.0 / _tick_speed
 	tick_label.text = str(_tick_speed) + " Hz"

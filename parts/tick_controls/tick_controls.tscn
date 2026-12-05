@@ -134,13 +134,13 @@ layout_mode = 2
 size_flags_vertical = 4
 offset_transform_enabled = true
 offset_transform_position = Vector2(0, 2)
-max_value = 13.0
+max_value = 16.0
 rounded = true
-tick_count = 14
+tick_count = 17
 ticks_on_borders = true
 ticks_position = 3
 
 [node name="LabelTickSpeed" type="Label" parent="Margin/VBoxContainer/HBoxContainer" unique_id=1174701267]
-custom_minimum_size = Vector2(80, 0)
+custom_minimum_size = Vector2(90, 0)
 layout_mode = 2
 text = "1 Hz"
