@@ -27,6 +27,10 @@ class TextHandle extends RefCounted:
 		if not is_instance_valid(textbox): return false
 		return textbox.entry_set_text(id, text)
 	
+	func append_text(text: String) -> bool:
+		if not is_instance_valid(textbox): return false
+		return textbox.entry_append_text(id, text)
+	
 	func set_format(format: TextFormat) -> bool:
 		if not is_instance_valid(textbox): return false
 		return textbox.entry_set_format(id, format)

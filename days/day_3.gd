@@ -120,8 +120,8 @@ func _on_tick_1(index: int) -> void:
 	var siz := Vector2i(stride_x + 1, stride_y + 1)
 	pixel_grid_1.overlay_draw_rect(Rect2(begin, siz), Color(0.341, 0.62, 1.0, 0.2))
 	ans_part1 += 1
-
-	text_handle_1.set_text("Found " + str(begin) + "→" + str(end) + " (" + str(ans_part1) + " total)")
+	
+	text_handle_1.set_text("Found " + str(begin) + "→" + str(end) + " (" + str(ans_part1) + " total)\n")
 
 
 func _on_tick_2(index: int) -> void:
@@ -164,7 +164,7 @@ func _on_tick_2(index: int) -> void:
 	
 	if corners != 4: return
 	
-	text_handle_2.set_text("Found " + str(begin) + "→" + str(end) + " (" + str(ans_part2) + " total)")
+	text_handle_2.set_text("Found " + str(begin) + "→" + str(end) + " (" + str(ans_part2) + " total)\n")
 	pixel_grid_2.overlay_draw_orect(center, half_diag, Color(0.341, 0.62, 1.0, 0.2))
 	ans_part2 += 1
 

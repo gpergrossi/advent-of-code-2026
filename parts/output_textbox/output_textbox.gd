@@ -65,6 +65,16 @@ func entry_set_text_and_format(id: int, text_: String, format_: TextFormat) -> b
 	_dirty = true
 	return true
 
+
+func entry_append_text(id: int, text_: String) -> bool:
+	var index := _find_entry(id)
+	if index == -1:
+		push_error("Invalid entry id! " + str(id))
+		return false
+	_content[index] += text_
+	_dirty = true
+	return true
+
 func entry_set_text(id: int, text_: String) -> bool:
 	var index := _find_entry(id)
 	if index == -1:
