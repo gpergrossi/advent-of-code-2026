@@ -1,4 +1,4 @@
-@tool class_name Day3 extends BaseDayScript
+class_name Day3 extends BaseDayScript
 
 var pixel_grid_1: PixelGrid
 var pixel_grid_2: PixelGrid

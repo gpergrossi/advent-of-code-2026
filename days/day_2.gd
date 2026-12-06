@@ -1,4 +1,4 @@
-@tool class_name Day2 extends BaseDayScript
+class_name Day2 extends BaseDayScript
 
 var spinner_1: ColorSpinner
 var spinner_2: ColorSpinner

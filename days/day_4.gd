@@ -1,4 +1,4 @@
-@tool class_name Day4 extends BaseDayScript
+class_name Day4 extends BaseDayScript
 
 var text_handle_1: Workspace.TextHandle
 var text_handle_1_ellipsis: Workspace.TextHandle

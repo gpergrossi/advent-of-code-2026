@@ -1,4 +1,3 @@
-@tool
 class_name BaseDayScript extends Control
 
 @export var tick_controls_1: TickControls

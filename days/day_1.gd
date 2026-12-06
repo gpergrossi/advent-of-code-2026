@@ -1,4 +1,4 @@
-@tool class_name Day1 extends BaseDayScript
+class_name Day1 extends BaseDayScript
 
 ## Number of items to display in histograms
 const N_ITEMS := 30

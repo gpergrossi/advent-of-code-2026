@@ -1,4 +1,4 @@
-@tool class_name Day0 extends BaseDayScript
+class_name Day0 extends BaseDayScript
 
 var text_handle_1: Workspace.TextHandle
 var text_handle_1_ellipsis: Workspace.TextHandle
@@ -51,10 +51,10 @@ func _on_complete_1() -> void:
 	text_handle_1.delete()
 	text_handle_1_ellipsis.delete()
 	workspace_1.append_text_answer_label("Answer 1:  ")
-	workspace_1.append_text_answer_value(str(TextUtils.comma_separated_int(123456789)))
+	workspace_1.append_text_answer_value(str(123456789))
 
 func _on_complete_2() -> void:
 	text_handle_2.delete()
 	text_handle_2_ellipsis.delete()
 	workspace_2.append_text_answer_label("Answer 2:  ")
-	workspace_2.append_text_answer_value(str(TextUtils.comma_separated_int(123456789)))
+	workspace_2.append_text_answer_value(str(123456789))
