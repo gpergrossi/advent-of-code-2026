@@ -1,0 +1,84 @@
+[gd_scene format=3 uid="uid://cqbt277sav1jh"]
+
+[ext_resource type="Theme" uid="uid://b8yfee5nsspwl" path="res://assets/themes/main_theme.tres" id="1_d443q"]
+[ext_resource type="Script" uid="uid://dpb5q7vb3qulm" path="res://days/day_6.gd" id="2_d443q"]
+[ext_resource type="PackedScene" uid="uid://df2hubt3nriyv" path="res://parts/tick_controls/tick_controls.tscn" id="3_i6sfp"]
+[ext_resource type="PackedScene" uid="uid://cwtewno8m0xbs" path="res://parts/workspace/workspace.tscn" id="4_sqqwg"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_klelf"]
+
+[node name="Day 6" type="PanelContainer" unique_id=1645886632 node_paths=PackedStringArray("tick_controls_1", "tick_controls_2", "workspace_1", "workspace_2")]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme = ExtResource("1_d443q")
+theme_override_styles/panel = SubResource("StyleBoxEmpty_klelf")
+script = ExtResource("2_d443q")
+tick_controls_1 = NodePath("ScrollContainer/VBoxContainer/TickControls1")
+tick_controls_2 = NodePath("ScrollContainer/VBoxContainer/TickControls2")
+workspace_1 = NodePath("ScrollContainer/VBoxContainer/Workspace1")
+workspace_2 = NodePath("ScrollContainer/VBoxContainer/Workspace2")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=208392962]
+layout_mode = 2
+theme = ExtResource("1_d443q")
+horizontal_scroll_mode = 4
+vertical_scroll_mode = 4
+scroll_hint_mode = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ScrollContainer" unique_id=1945905430]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 6
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="HeaderSpacing" type="Control" parent="ScrollContainer/VBoxContainer" unique_id=2024466816]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+
+[node name="Label1" type="Label" parent="ScrollContainer/VBoxContainer" unique_id=241689723]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+focus_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "Part 1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TickControls1" parent="ScrollContainer/VBoxContainer" unique_id=1018846440 instance=ExtResource("3_i6sfp")]
+custom_minimum_size = Vector2(500, 85)
+custom_maximum_size = Vector2(500, -1)
+layout_mode = 2
+
+[node name="Workspace1" parent="ScrollContainer/VBoxContainer" unique_id=700018307 instance=ExtResource("4_sqqwg")]
+layout_mode = 2
+
+[node name="SectionSpacing" type="Control" parent="ScrollContainer/VBoxContainer" unique_id=633949288]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+
+[node name="Label2" type="Label" parent="ScrollContainer/VBoxContainer" unique_id=1627393977]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+focus_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "Part 2"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TickControls2" parent="ScrollContainer/VBoxContainer" unique_id=477189758 instance=ExtResource("3_i6sfp")]
+layout_mode = 2
+
+[node name="Workspace2" parent="ScrollContainer/VBoxContainer" unique_id=888497401 instance=ExtResource("4_sqqwg")]
+layout_mode = 2
+
+[node name="FooterSpacing" type="Control" parent="ScrollContainer/VBoxContainer" unique_id=1410248938]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
