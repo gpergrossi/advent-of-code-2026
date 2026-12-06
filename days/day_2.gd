@@ -1,16 +1,12 @@
 @tool class_name Day2 extends BaseDayScript
 
-@export var tick_controls_1: TickControls
-@export var tick_controls_2: TickControls
-
-@export var workspace_1: Workspace
-@export var workspace_2: Workspace
-
 var spinner_1: ColorSpinner
 var spinner_2: ColorSpinner
 
 var text_handle_1: Workspace.TextHandle
+var text_handle_1_ellipsis: Workspace.TextHandle
 var text_handle_2: Workspace.TextHandle
+var text_handle_2_ellipsis: Workspace.TextHandle
 
 var ints := PackedInt32Array()
 var sorted_ints := PackedInt32Array()
@@ -27,8 +23,15 @@ func _ready() -> void:
 
 
 func set_input(text: String) -> void:
+	tick_controls_1.connect_all(_on_reset_1, _on_tick_1, _on_complete_1)
+	tick_controls_2.connect_all(_on_reset_2, _on_tick_2, _on_complete_2)
 	tick_controls_1.do_reset()
 	tick_controls_2.do_reset()
+	
+	if text.is_empty():
+		tick_controls_1.state = TickControls.State.NOT_READY
+		tick_controls_2.state = TickControls.State.NOT_READY
+		return
 	
 	var lines := text.split("\n")
 	var chars := parse_chars(lines)
@@ -48,11 +51,6 @@ func set_input(text: String) -> void:
 	if error:
 		tick_controls_1.state = TickControls.State.ERROR
 		tick_controls_2.state = TickControls.State.ERROR
-		return
-	
-	if ints.size() == 0:
-		tick_controls_1.state = TickControls.State.NOT_READY
-		tick_controls_2.state = TickControls.State.NOT_READY
 		return
 	
 	var arr := (sorted_ints as Array)
@@ -80,17 +78,20 @@ func custom_sorter(a: int, b: int) -> bool:
 func _on_reset_1() -> void:
 	workspace_1.clear()
 	spinner_1 = workspace_1.append_color_spinner()
-	text_handle_1 = null
+	text_handle_1 = workspace_1.append_text_work("\n")
+	text_handle_1_ellipsis = workspace_1.append_text_work("")
 	part1_pos = 0
 
 func _on_reset_2() -> void:
 	workspace_2.clear()
 	spinner_2 = workspace_2.append_color_spinner()
-	text_handle_2 = null
+	text_handle_2 = workspace_2.append_text_work("\n")
+	text_handle_2_ellipsis = workspace_2.append_text_work("")
 	part2_pos = 0
 
-func _on_tick_1(i: int) -> void:
-	var next := ints[i]
+func _on_tick_1(index: int) -> void:
+	text_handle_1_ellipsis.set_text("...".substr(0, (index % 3) + 1))
+	var next := ints[index]
 	var color := part1_pos % 6
 	var advance := 0
 	if next > color:
@@ -98,18 +99,15 @@ func _on_tick_1(i: int) -> void:
 	else:
 		advance = next + 6 - color
 	part1_pos += advance
-	
-	if text_handle_1 == null or not text_handle_1.is_valid():
-		text_handle_1 = workspace_1.append_text_work("")
 	text_handle_1.set_text(
 		"ROYGBV".substr(color,1) + "→" + "ROYGBV".substr(next,1) +
-		" = +" + str(advance) + " (" + str(part1_pos) + " total)\n" +
-		"...".substr(0, (i % 3) + 1)
+		" = +" + str(advance) + " (" + str(part1_pos) + " total)\n"
 	)
 	spinner_1.spin(advance)
 
-func _on_tick_2(i: int) -> void:
-	var next := sorted_ints[i]
+func _on_tick_2(index: int) -> void:
+	text_handle_2_ellipsis.set_text("...".substr(0, (index % 3) + 1))
+	var next := sorted_ints[index]
 	var color := part2_pos % 6
 	var advance := 0
 	if next > color:
@@ -117,20 +115,16 @@ func _on_tick_2(i: int) -> void:
 	else:
 		advance = next + 6 - color
 	part2_pos += advance
-	
-	if text_handle_2 == null or not text_handle_2.is_valid():
-		text_handle_2 = workspace_2.append_text_work("")
 	text_handle_2.set_text(
 		"ROYGBV".substr(color,1) + "→" + "ROYGBV".substr(next,1) +
-		" = +" + str(advance) + " (" + str(part1_pos) + " total)\n" +
-		"...".substr(0, (i % 3) + 1)
+		" = +" + str(advance) + " (" + str(part1_pos) + " total)\n"
 	)
 	spinner_2.spin(advance)
 
 func _on_complete_1() -> void:
 	workspace_1.append_text_answer_label("Answer 1:  ")
-	workspace_1.append_text_answer_value(str(TextUtils.comma_separated_int(part1_pos)))
+	workspace_1.append_text_answer_value(str(part1_pos))
 
 func _on_complete_2() -> void:
 	workspace_2.append_text_answer_label("Answer 2:  ")
-	workspace_2.append_text_answer_value(str(TextUtils.comma_separated_int(part2_pos)))
+	workspace_2.append_text_answer_value(str(part2_pos))

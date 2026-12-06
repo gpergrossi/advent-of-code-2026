@@ -19,6 +19,7 @@ var tiles: TileGrid = null:
 		tiles = value
 		if is_node_ready():
 			_set_image_data(tiles)
+			_refresh_display()
 
 var _image: Image
 var _image_texture: ImageTexture
@@ -59,8 +60,8 @@ func _set_image_data(tiles_: TileGrid) -> void:
 		_image_texture = null
 		_overlay_image_texture = null
 	elif not is_instance_valid(_image_texture) or Vector2i(_image_texture.get_size()) != _image.get_size():
-		_image_texture = ImageTexture.create_from_image(_image)
 		texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		_image_texture = ImageTexture.create_from_image(_image)
 		_overlay_image_texture = ImageTexture.create_from_image(_overlay_image)
 	else:
 		_image_texture.update(_image)
@@ -77,7 +78,6 @@ func _refresh_display() -> void:
 	
 	_display_scale = clampi(floori(float(target_width) / grid_size.x), 1, max_integer_scale)
 	var ui_size := grid_size * _display_scale
-	print("Grid size " + str(grid_size.x) + "x" + str(grid_size.y) + " at x" + str(_display_scale) + " scale = " + str(ui_size.x) + "x" + str(ui_size.y))
 	custom_maximum_size = -Vector2.ONE
 	custom_minimum_size = ui_size
 	custom_maximum_size = ui_size

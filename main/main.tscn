@@ -11,8 +11,8 @@
 [ext_resource type="StyleBox" uid="uid://bs4ab88v88dka" path="res://assets/themes/main_panel.tres" id="5_na0o7"]
 [ext_resource type="StyleBox" uid="uid://mwkywm1k5m33" path="res://assets/themes/main_panel_output.tres" id="7_5xyti"]
 [ext_resource type="PackedScene" uid="uid://bcr7ih1b6yw87" path="res://parts/input_textbox/input_textbox.tscn" id="10_na0o7"]
-[ext_resource type="PackedScene" uid="uid://c5iqn8q57ocxb" path="res://days/day_1.tscn" id="12_na0o7"]
-[ext_resource type="Script" uid="uid://clhs1mo8oq2g5" path="res://days/day_1.gd" id="13_73k8k"]
+[ext_resource type="PackedScene" uid="uid://cbhkho7do38mh" path="res://days/day_5.tscn" id="12_na0o7"]
+[ext_resource type="Script" uid="uid://byueh7dyu1bdg" path="res://days/day_5.gd" id="13_73k8k"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_gasi4"]
 noise_type = 5
@@ -30,7 +30,7 @@ thickness = 2
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_vjtik"]
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_uakkg"]
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_klelf"]
 
 [sub_resource type="SystemFont" id="SystemFont_73k8k"]
 font_names = PackedStringArray("Consolas")
@@ -48,6 +48,7 @@ button_right = NodePath("CanvasLayer/Window/ScaleMargins/MarginContent/VBoxConta
 title_label = NodePath("CanvasLayer/Window/ScaleMargins/MarginContent/VBoxContainer/HBox1/NavRow/LabelTitle")
 input_text = NodePath("CanvasLayer/Window/ScaleMargins/MarginContent/VBoxContainer/HBoxContainer/PanelContainer/ScrollContainer/MarginContainer/PuzzleInput")
 output_container = NodePath("CanvasLayer/Window/ScaleMargins/MarginContent/VBoxContainer/HBoxContainer/PanelOutput")
+day = 5
 
 [node name="CrinolineDreams" type="AudioStreamPlayer" parent="." unique_id=988949413]
 stream = ExtResource("1_73k8k")
@@ -268,7 +269,6 @@ custom_maximum_size = Vector2(60, 60)
 layout_mode = 2
 theme = ExtResource("3_bsumw")
 theme_override_font_sizes/font_size = 60
-disabled = true
 text = "◂
 "
 autowrap_trim_flags = 0
@@ -281,7 +281,7 @@ offset_transform_position = Vector2(0, -5)
 theme_override_colors/font_outline_color = Color(0.18422243, 4.1777494e-05, 0.6761111, 1)
 theme_override_constants/outline_size = 21
 theme_override_font_sizes/font_size = 72
-text = "December 1st"
+text = "December 5th"
 horizontal_alignment = 1
 
 [node name="CenterContainerR" type="CenterContainer" parent="CanvasLayer/Window/ScaleMargins/MarginContent/VBoxContainer/HBox1/NavRow" unique_id=431358059]
@@ -294,6 +294,7 @@ custom_maximum_size = Vector2(60, 60)
 layout_mode = 2
 theme = ExtResource("3_bsumw")
 theme_override_font_sizes/font_size = 60
+disabled = true
 text = "▸"
 autowrap_trim_flags = 0
 
@@ -330,6 +331,8 @@ theme_override_constants/margin_bottom = 0
 
 [node name="PuzzleInput" parent="CanvasLayer/Window/ScaleMargins/MarginContent/VBoxContainer/HBoxContainer/PanelContainer/ScrollContainer/MarginContainer" unique_id=424005946 instance=ExtResource("10_na0o7")]
 layout_mode = 2
+text = "[0->7] [*7] [1->9] [*6] [1] [6] [/3] [bksp] [oct]
+"
 
 [node name="PanelOutput" type="PanelContainer" parent="CanvasLayer/Window/ScaleMargins/MarginContent/VBoxContainer/HBoxContainer" unique_id=1874138199]
 layout_mode = 2
@@ -338,14 +341,17 @@ mouse_filter = 2
 theme = ExtResource("3_bsumw")
 theme_override_styles/panel = ExtResource("7_5xyti")
 
-[node name="Day 1" type="PanelContainer" parent="CanvasLayer/Window/ScaleMargins/MarginContent/VBoxContainer/HBoxContainer/PanelOutput" unique_id=236357629 node_paths=PackedStringArray("workspace") instance=ExtResource("12_na0o7")]
+[node name="Day 5" type="PanelContainer" parent="CanvasLayer/Window/ScaleMargins/MarginContent/VBoxContainer/HBoxContainer/PanelOutput" unique_id=1645886632 node_paths=PackedStringArray("tick_controls_1", "tick_controls_2", "workspace_1", "workspace_2") instance=ExtResource("12_na0o7")]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 theme = ExtResource("3_bsumw")
-theme_override_styles/panel = SubResource("StyleBoxEmpty_uakkg")
+theme_override_styles/panel = SubResource("StyleBoxEmpty_klelf")
 script = ExtResource("13_73k8k")
-workspace = NodePath("ScrollContainer/MarginContainer/Workspace")
+tick_controls_1 = NodePath("ScrollContainer/VBoxContainer/TickControls1")
+tick_controls_2 = NodePath("ScrollContainer/VBoxContainer/TickControls2")
+workspace_1 = NodePath("ScrollContainer/VBoxContainer/Workspace1")
+workspace_2 = NodePath("ScrollContainer/VBoxContainer/Workspace2")
 
 [node name="Credits" type="MarginContainer" parent="CanvasLayer/Window" unique_id=33670028]
 layout_mode = 2

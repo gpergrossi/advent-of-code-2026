@@ -36,6 +36,14 @@ class_name Histogram extends PanelContainer
 		bucket_offset = bo
 		_dirty = true
 
+## Index min and max (inclusive) to focus on in the histogram
+## Indices refer to the remaining items after optional hide_empty and sort_by_count logic.
+## Indices used may be negative and relative to the size of the data array.
+@export var focus_range := Vector2i(0, -1):
+	set(fr):
+		focus_range = fr
+		_dirty = true
+
 var _dirty := false
 var _counts: Dictionary[int, int] = {}  ## Maps bucket index to count. Indices are potentially sparse depending on data. Index 0 is [0.0 to bucket_size) - bucket_offset.
 
@@ -89,4 +97,14 @@ func _refresh() -> void:
 					buckets[i] = float(_counts[bi]) / max_count
 	if sort_by_count:
 		buckets.sort()
+	
+	# focus_range
+	var a := focus_range.x
+	var b := focus_range.y
+	if a < 0: a += buckets.size()
+	if b < 0: b += buckets.size()
+	a = clampi(a, 0, buckets.size()-1)
+	b = clampi(b, 0, buckets.size()-1)
+	buckets = buckets.slice(a, b)
+	
 	histograph.buckets = buckets

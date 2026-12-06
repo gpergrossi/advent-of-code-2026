@@ -1,11 +1,5 @@
 @tool class_name Day3 extends BaseDayScript
 
-@export var tick_controls_1: TickControls
-@export var tick_controls_2: TickControls
-
-@export var workspace_1: Workspace
-@export var workspace_2: Workspace
-
 var pixel_grid_1: PixelGrid
 var pixel_grid_2: PixelGrid
 
@@ -23,10 +17,16 @@ var ans_part1: int
 var ans_part2: int
 
 func set_input(text: String) -> void:
+	_on_reset_1()
+	_on_reset_2()
 	tick_controls_1.do_reset()
 	tick_controls_2.do_reset()
+	tick_controls_1.connect_all(_on_reset_1, _on_tick_1, _on_complete_1)
+	tick_controls_2.connect_all(_on_reset_2, _on_tick_2, _on_complete_2)
 	
 	if text.is_empty():
+		_on_reset_1()
+		_on_reset_2()
 		tick_controls_1.state = TickControls.State.NOT_READY
 		tick_controls_2.state = TickControls.State.NOT_READY
 		return
@@ -39,16 +39,17 @@ func set_input(text: String) -> void:
 	if tiles.tile_chars.size() > 2: error = true
 	if not tiles.tile_chars.has("#"): error = true
 	if error:
+		_on_reset_1()
+		_on_reset_2()
 		tick_controls_1.state = TickControls.State.ERROR
 		tick_controls_2.state = TickControls.State.ERROR
 		return
 	
-	# Compute max progress
 	id_empty = -1 if not tiles.tile_ints.has(".") else tiles.tile_ints["."]
 	id_full = -2 if not tiles.tile_ints.has("#") else tiles.tile_ints["#"]
 	if id_empty >= 0: tiles.set_tile_color(id_empty, Color(Color.BLACK, 0.2))
 	if id_full >= 0: tiles.set_tile_color(id_full, Color(Color(0.0, 0.853, 0.606, 1.0), 0.75))
-	
+
 	coords_filled = tiles.find_tiles(id_full)
 	diagonals = {}
 	var count := 0
@@ -63,33 +64,32 @@ func set_input(text: String) -> void:
 				count += 1
 	
 	tick_controls_1.max_progress = count
-	tick_controls_1.connect_all(_on_reset_1, _on_tick_1, _on_complete_1)
 	tick_controls_1.state = TickControls.State.READY
+	pixel_grid_1.tiles = tiles
 	
 	var count2 := coords_filled.size()
 	count2 = int(count2 * (count2 - 1) * 0.5)
 	
 	tick_controls_2.max_progress = count2
-	tick_controls_2.connect_all(_on_reset_2, _on_tick_2, _on_complete_2)
 	tick_controls_2.state = TickControls.State.READY
-	
-	_on_reset_1()
-	_on_reset_2()
+	pixel_grid_2.tiles = tiles
 
 func _on_reset_1() -> void:
 	workspace_1.clear()
 	pixel_grid_1 = workspace_1.append_pixel_grid()
-	text_handle_1 = workspace_1.append_text_work("")
+	text_handle_1 = workspace_1.append_text_work("\n")
 	text_handle_1_ellipsis = workspace_1.append_text_work("")
-	pixel_grid_1.tiles = tiles
+	if is_instance_valid(tiles):
+		pixel_grid_1.tiles = tiles
 	ans_part1 = 0
 
 func _on_reset_2() -> void:
 	workspace_2.clear()
 	pixel_grid_2 = workspace_2.append_pixel_grid()
-	text_handle_2 = workspace_2.append_text_work("")
+	text_handle_2 = workspace_2.append_text_work("\n")
 	text_handle_2_ellipsis = workspace_2.append_text_work("")
-	pixel_grid_2.tiles = tiles
+	if is_instance_valid(tiles): 
+		pixel_grid_2.tiles = tiles
 	ans_part2 = 0
 
 func _on_tick_1(index: int) -> void:
@@ -154,13 +154,13 @@ func _on_tick_2(index: int) -> void:
 	var corner2 := Vector2(center.x - half_diag.y, center.y + half_diag.x)
 	
 	# Non-integer corners should fail
-	if (corner1.x - floori(corner1.x)) > 0.01: return
-	if (corner1.y - floori(corner1.y)) > 0.01: return
-	if (corner2.x - floori(corner2.x)) > 0.01: return
-	if (corner2.y - floori(corner2.y)) > 0.01: return
+	if (absf(corner1.x - floori(corner1.x))) > 0.01: return
+	if (absf(corner1.y - floori(corner1.y))) > 0.01: return
+	if (absf(corner2.x - floori(corner2.x))) > 0.01: return
+	if (absf(corner2.y - floori(corner2.y))) > 0.01: return
 	
-	if tiles.get_tile_at(corner1.x, corner1.y) == id_full:  corners += 1
-	if tiles.get_tile_at(corner2.x, corner2.y) == id_full:  corners += 1
+	if tiles.get_tile_at(roundi(corner1.x), roundi(corner1.y)) == id_full:  corners += 1
+	if tiles.get_tile_at(roundi(corner2.x), roundi(corner2.y)) == id_full:  corners += 1
 	
 	if corners != 4: return
 	
@@ -172,11 +172,11 @@ func _on_complete_1() -> void:
 	text_handle_1.delete()
 	text_handle_1_ellipsis.delete()
 	workspace_1.append_text_answer_label("Answer 1:  ")
-	workspace_1.append_text_answer_value(str(TextUtils.comma_separated_int(ans_part1)))
+	workspace_1.append_text_answer_value(str(ans_part1))
 
 func _on_complete_2() -> void:
 	text_handle_2.delete()
 	text_handle_2_ellipsis.delete()
 	workspace_2.append_text_answer_label("Answer 2:  ")
 	ans_part2 = int(float(ans_part2) / 2)
-	workspace_2.append_text_answer_value(str(TextUtils.comma_separated_int(ans_part2)))
+	workspace_2.append_text_answer_value(str(ans_part2))

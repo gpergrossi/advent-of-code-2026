@@ -26,7 +26,7 @@ corner_radius_top_right = 6
 corner_radius_bottom_right = 6
 corner_radius_bottom_left = 6
 
-[node name="TickControls" type="PanelContainer" unique_id=1018846440 node_paths=PackedStringArray("label", "progress_bar", "progress_label", "error_bg", "btn_rewind", "btn_play", "btn_skip", "tick_slider", "tick_label")]
+[node name="TickControls" type="PanelContainer" unique_id=1018846440 node_paths=PackedStringArray("label", "progress_bar", "progress_label", "error_bg", "btn_rewind", "btn_play", "btn_step", "btn_finish", "tick_slider", "tick_label")]
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -49,7 +49,8 @@ progress_label = NodePath("Margin/VBoxContainer/HBox/Margin/ProgressLabel")
 error_bg = NodePath("Margin/VBoxContainer/HBox/Margin/ErrorBG")
 btn_rewind = NodePath("Margin/VBoxContainer/HBox/ButtonRewind")
 btn_play = NodePath("Margin/VBoxContainer/HBox/ButtonPlay")
-btn_skip = NodePath("Margin/VBoxContainer/HBox/ButtonSkip")
+btn_step = NodePath("Margin/VBoxContainer/HBox/ButtonStep")
+btn_finish = NodePath("Margin/VBoxContainer/HBox/ButtonFinish")
 tick_slider = NodePath("Margin/VBoxContainer/HBoxContainer/SliderTickSpeed")
 tick_label = NodePath("Margin/VBoxContainer/HBoxContainer/LabelTickSpeed")
 
@@ -101,7 +102,7 @@ layout_mode = 2
 custom_minimum_size = Vector2(30, 30)
 layout_mode = 2
 disabled = true
-text = "◀❚"
+text = "❚◀"
 
 [node name="ButtonPlay" type="Button" parent="Margin/VBoxContainer/HBox" unique_id=1196129197]
 custom_minimum_size = Vector2(30, 30)
@@ -109,11 +110,17 @@ layout_mode = 2
 disabled = true
 text = "▶"
 
-[node name="ButtonSkip" type="Button" parent="Margin/VBoxContainer/HBox" unique_id=2090354638]
+[node name="ButtonStep" type="Button" parent="Margin/VBoxContainer/HBox" unique_id=592228022]
 custom_minimum_size = Vector2(30, 30)
 layout_mode = 2
 disabled = true
 text = "❚▶"
+
+[node name="ButtonFinish" type="Button" parent="Margin/VBoxContainer/HBox" unique_id=2090354638]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+disabled = true
+text = "▶❚"
 
 [node name="HBoxContainer" type="HBoxContainer" parent="Margin/VBoxContainer" unique_id=658231598]
 layout_mode = 2

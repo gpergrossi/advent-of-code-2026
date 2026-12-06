@@ -1,6 +1,12 @@
 @tool
 class_name BaseDayScript extends Control
 
+@export var tick_controls_1: TickControls
+@export var tick_controls_2: TickControls
+
+@export var workspace_1: Workspace
+@export var workspace_2: Workspace
+
 @export var refresh_interval := 0.5
 @export var wrap_input := true
 
@@ -39,16 +45,16 @@ static func parse_line_ints(lines: PackedStringArray) -> PackedInt32Array:
 	var result := PackedInt32Array()
 	var line_i := 0
 	for line in lines:
-		line_i += 1
 		line = line.strip_edges()
 		if line.is_valid_int():
 			var val := int(line)
 			result.append(val)
 		elif line.is_empty():
-			if line_i < lines.size():
+			if line_i < lines.size()-1:
 				print("Warning: Line " + str(line_i) + " is empty!")
 		else:
 			print("Warning: Line " + str(line_i) + " has invalid integer string '" + line + "'")
+		line_i += 1
 	return result
 
 
@@ -64,7 +70,7 @@ static func parse_chars(lines: PackedStringArray, skip_whitespace := true) -> Pa
 	return result
 
 
-static func count_repeats(ints: PackedInt32Array) -> Dictionary[int, int]:
+static func count_repeat_ints(ints: PackedInt32Array) -> Dictionary[int, int]:
 	var counts: Dictionary[int, int] = {}
 	for i in ints:
 		if not counts.has(i):
@@ -74,10 +80,9 @@ static func count_repeats(ints: PackedInt32Array) -> Dictionary[int, int]:
 	return counts
 
 
-static func sort_dictionary_by_value(dict: Dictionary) -> Array:
+static func sort_dictionary_keys_by_value(dict: Dictionary) -> Array:
 	var sorted := dict.keys()
 	sorted.sort_custom(value_sorter(dict, -1))
-	sorted.reverse()
 	return sorted
 
 

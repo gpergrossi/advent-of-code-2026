@@ -2,10 +2,8 @@
 
 [ext_resource type="Script" uid="uid://cgexj2wure2ua" path="res://days/day_2.gd" id="1_3apuh"]
 [ext_resource type="Theme" uid="uid://b8yfee5nsspwl" path="res://assets/themes/main_theme.tres" id="2_emiro"]
-[ext_resource type="PackedScene" uid="uid://bvioufqndxb7a" path="res://parts/color_spinner/color_spinner.tscn" id="2_m61y1"]
 [ext_resource type="PackedScene" uid="uid://cwtewno8m0xbs" path="res://parts/workspace/workspace.tscn" id="3_gg1ip"]
 [ext_resource type="PackedScene" uid="uid://df2hubt3nriyv" path="res://parts/tick_controls/tick_controls.tscn" id="3_hybny"]
-[ext_resource type="PackedScene" uid="uid://bmcgfuywwpa1f" path="res://parts/output_textbox/output_textbox.tscn" id="6_gg1ip"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_klelf"]
 
@@ -61,14 +59,6 @@ layout_mode = 2
 [node name="Workspace1" parent="ScrollContainer/VBoxContainer" unique_id=700018307 instance=ExtResource("3_gg1ip")]
 layout_mode = 2
 
-[node name="Spinner1" parent="ScrollContainer/VBoxContainer/Workspace1" unique_id=641293117 instance=ExtResource("2_m61y1")]
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-
-[node name="OutputTextbox1" parent="ScrollContainer/VBoxContainer/Workspace1" unique_id=1808068839 instance=ExtResource("6_gg1ip")]
-layout_mode = 2
-
 [node name="SectionSpacing" type="Control" parent="ScrollContainer/VBoxContainer" unique_id=633949288]
 custom_minimum_size = Vector2(0, 100)
 layout_mode = 2
@@ -87,14 +77,6 @@ vertical_alignment = 1
 layout_mode = 2
 
 [node name="Workspace2" parent="ScrollContainer/VBoxContainer" unique_id=888497401 instance=ExtResource("3_gg1ip")]
-layout_mode = 2
-
-[node name="Spinner2" parent="ScrollContainer/VBoxContainer/Workspace2" unique_id=1926911500 instance=ExtResource("2_m61y1")]
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-
-[node name="OutputTextbox2" parent="ScrollContainer/VBoxContainer/Workspace2" unique_id=1420743063 instance=ExtResource("6_gg1ip")]
 layout_mode = 2
 
 [node name="FooterSpacing" type="Control" parent="ScrollContainer/VBoxContainer" unique_id=1410248938]

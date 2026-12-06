@@ -2,13 +2,12 @@
 
 [ext_resource type="Theme" uid="uid://b8yfee5nsspwl" path="res://assets/themes/main_theme.tres" id="1_nph7d"]
 [ext_resource type="Script" uid="uid://clhs1mo8oq2g5" path="res://days/day_1.gd" id="1_uakkg"]
-[ext_resource type="PackedScene" uid="uid://dpe5hx5ksaf35" path="res://parts/histogram/histogram.tscn" id="2_4yfdk"]
+[ext_resource type="PackedScene" uid="uid://df2hubt3nriyv" path="res://parts/tick_controls/tick_controls.tscn" id="3_c34iy"]
 [ext_resource type="PackedScene" uid="uid://cwtewno8m0xbs" path="res://parts/workspace/workspace.tscn" id="3_o2i76"]
-[ext_resource type="PackedScene" uid="uid://bmcgfuywwpa1f" path="res://parts/output_textbox/output_textbox.tscn" id="5_c34iy"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_uakkg"]
 
-[node name="Day 1" type="PanelContainer" unique_id=236357629 node_paths=PackedStringArray("workspace")]
+[node name="Day 1" type="PanelContainer" unique_id=236357629 node_paths=PackedStringArray("tick_controls_1", "tick_controls_2", "workspace_1", "workspace_2")]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -19,38 +18,69 @@ size_flags_vertical = 3
 theme = ExtResource("1_nph7d")
 theme_override_styles/panel = SubResource("StyleBoxEmpty_uakkg")
 script = ExtResource("1_uakkg")
-workspace = NodePath("ScrollContainer/MarginContainer/Workspace")
+tick_controls_1 = NodePath("ScrollContainer2/VBoxContainer/TickControls1")
+tick_controls_2 = NodePath("ScrollContainer2/VBoxContainer/TickControls2")
+workspace_1 = NodePath("ScrollContainer2/VBoxContainer/Workspace1")
+workspace_2 = NodePath("ScrollContainer2/VBoxContainer/Workspace2")
 
-[node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=208392962]
+[node name="ScrollContainer2" type="ScrollContainer" parent="." unique_id=1315463689]
 layout_mode = 2
+theme = ExtResource("1_nph7d")
 horizontal_scroll_mode = 4
 vertical_scroll_mode = 4
 scroll_hint_mode = 3
 
-[node name="MarginContainer" type="MarginContainer" parent="ScrollContainer" unique_id=1553707569]
+[node name="VBoxContainer" type="VBoxContainer" parent="ScrollContainer2" unique_id=481701878]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 6
-theme_override_constants/margin_top = 64
-theme_override_constants/margin_bottom = 64
+theme_override_constants/separation = 16
+alignment = 1
 
-[node name="Workspace" parent="ScrollContainer/MarginContainer" unique_id=700018307 instance=ExtResource("3_o2i76")]
+[node name="HeaderSpacing" type="Control" parent="ScrollContainer2/VBoxContainer" unique_id=1576803065]
+custom_minimum_size = Vector2(0, 100)
 layout_mode = 2
 
-[node name="LabelHistogram" parent="ScrollContainer/MarginContainer/Workspace" unique_id=1808068839 instance=ExtResource("5_c34iy")]
+[node name="Label1" type="Label" parent="ScrollContainer2/VBoxContainer" unique_id=1018330626]
 layout_mode = 2
-text = "Histogram"
+size_flags_horizontal = 3
+size_flags_vertical = 3
+focus_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "Part 1"
+horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="Histogram" parent="ScrollContainer/MarginContainer/Workspace" unique_id=608262926 instance=ExtResource("2_4yfdk")]
-custom_minimum_size = Vector2(500, 300)
-custom_maximum_size = Vector2(500, 300)
+[node name="TickControls1" parent="ScrollContainer2/VBoxContainer" unique_id=1018846440 instance=ExtResource("3_c34iy")]
+visible = false
+custom_minimum_size = Vector2(500, 85)
+custom_maximum_size = Vector2(500, -1)
 layout_mode = 2
-size_flags_horizontal = 4
 
-[node name="OutputTextbox1" parent="ScrollContainer/MarginContainer/Workspace" unique_id=496370456 instance=ExtResource("5_c34iy")]
+[node name="Workspace1" parent="ScrollContainer2/VBoxContainer" unique_id=700018307 instance=ExtResource("3_o2i76")]
 layout_mode = 2
-text = "Day 1"
 
-[node name="OutputTextbox2" parent="ScrollContainer/MarginContainer/Workspace" unique_id=714100033 instance=ExtResource("5_c34iy")]
+[node name="SectionSpacing" type="Control" parent="ScrollContainer2/VBoxContainer" unique_id=236844602]
+custom_minimum_size = Vector2(0, 100)
 layout_mode = 2
-text = ""
+
+[node name="Label2" type="Label" parent="ScrollContainer2/VBoxContainer" unique_id=78261689]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+focus_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "Part 2"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TickControls2" parent="ScrollContainer2/VBoxContainer" unique_id=438521190 instance=ExtResource("3_c34iy")]
+visible = false
+layout_mode = 2
+
+[node name="Workspace2" parent="ScrollContainer2/VBoxContainer" unique_id=974835922 instance=ExtResource("3_o2i76")]
+layout_mode = 2
+
+[node name="FooterSpacing" type="Control" parent="ScrollContainer2/VBoxContainer" unique_id=615777228]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2

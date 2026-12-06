@@ -30,8 +30,7 @@ offset_bottom = 341.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_ni4hk")
 script = ExtResource("1_ni4hk")
 histograph = NodePath("MarginContainer/HistoGraph")
-dataset = PackedFloat32Array(0.485, 0.42, 0.23, 0.165, 0.72, 0.055, 1.615, 0.07, 2.65, 0.14, 1.055, 0.72, 1.805, 1.32, 2.105, 9.155, 3.06, 5.655, 4.16, 0.455, -2.78, -7.21, 1.24, -2.29, -3.54, -1.95, 0)
-bucket_size = 0.17
+dataset = PackedFloat32Array(1, 8, 3, 4, 8, 5, 3, 6, 5, 2, 5, 5, 5, 1, 3, 0, 2, 5, 0, 4, 6, 7, 5, 2, 4, 4, 3)
 sort_by_count = true
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1137319090]
@@ -45,7 +44,7 @@ theme_override_constants/margin_bottom = 16
 layout_mode = 2
 color = Color(0, 0, 0, 0)
 script = ExtResource("2_ffme1")
-buckets = PackedFloat64Array(0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.4, 0.4, 0.6, 1)
+buckets = PackedFloat64Array()
 gap = 0
 bar_gradient = SubResource("Gradient_vvskp")
 outline_gradient = SubResource("Gradient_5bp60")

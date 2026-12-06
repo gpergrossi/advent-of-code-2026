@@ -1,15 +1,30 @@
 @tool
 class_name TickControls extends PanelContainer
 
-@export var progress := 0
-@export var max_progress := 100
-@export var indeterminate := false
+@export var progress := 0:
+	set(val):
+		progress = val
+		if is_node_ready():
+			_update_ui()
+
+@export var max_progress := 100:
+	set(val):
+		max_progress = val
+		if is_node_ready():
+			_update_ui()
+
+@export var indeterminate := false:
+	set(val):
+		indeterminate = val
+		if is_node_ready():
+			_update_ui()
 
 @export_enum("Not Ready", "Error", "Ready", "Playing", "Paused", "Finished") var state: int = State.NOT_READY:
 	set(s):
+		if state == s: return
 		_state_exit()
 		state = s
-		if is_node_ready(): 
+		if is_node_ready():
 			_state_enter()
 			_update_ui()
 
@@ -25,7 +40,8 @@ class_name TickControls extends PanelContainer
 @export var error_bg: Panel
 @export var btn_rewind: Button
 @export var btn_play: Button
-@export var btn_skip: Button
+@export var btn_step: Button
+@export var btn_finish: Button
 @export var tick_slider: HSlider
 @export var tick_label: Label
 
@@ -33,11 +49,12 @@ signal reset()
 signal tick(i: int)
 signal complete()
 
-const ICON_STOP = "■"
+const ICON_STOP = "■"  # not used
 const ICON_PLAY = "▶"
-const icon_pause = "❚❚"
-const icon_rewind = "❚◀"
-const icon_skip = "▶❚"
+const ICON_PAUSE = "❚❚"
+const ICON_STEP = "❚▶"
+const ICON_REWIND = "❚◀"
+const ICON_FINISH = "▶❚"
 
 var _timer := 0.0
 var _tick_speed: int = 1
@@ -45,7 +62,7 @@ var _time_per_tick: float = 1.0
 const TICK_SPEEDS: PackedInt32Array = [
 	1, 2, 5, 10, 50, 100, 500, 1000, 2000, 5000, 10000, 20000, 50000, 100000, 200000, 500000, 1000000
 ]
-const MAX_MS_PER_FRAME = 1000
+const MAX_MS_PER_FRAME = 100
 
 enum State {
 	NOT_READY,
@@ -65,20 +82,28 @@ func _ready() -> void:
 		btn_rewind.pressed.connect(do_reset)
 	if not btn_play.pressed.is_connected(do_pause_play):
 		btn_play.pressed.connect(do_pause_play)
-	if not btn_skip.pressed.is_connected(do_skip):
-		btn_skip.pressed.connect(do_skip)
+	if not btn_step.pressed.is_connected(do_step):
+		btn_step.pressed.connect(do_step)
+	if not btn_finish.pressed.is_connected(do_finish):
+		btn_finish.pressed.connect(do_finish)
 	_on_slider_change(tick_slider.value)
+	btn_step.text = ICON_STEP
+	btn_rewind.text = ICON_REWIND
+	btn_finish.text = ICON_FINISH
 
 
 func _process(delta: float) -> void:
-	_timer += delta
-	var iters := floori(_timer / _time_per_tick)
-	var start := Time.get_ticks_msec()
-	for i in range(iters):
-		do_tick()
-		_timer -= _time_per_tick
-		if (Time.get_ticks_msec() - start) > MAX_MS_PER_FRAME:
-			break
+	if state == State.PLAYING:
+		_timer += delta
+		var iters := floori(_timer / _time_per_tick)
+		var start := Time.get_ticks_msec()
+		for i in range(iters):
+			do_tick()
+			_timer -= _time_per_tick
+			if (Time.get_ticks_msec() - start) > MAX_MS_PER_FRAME:
+				break
+			if state != State.PLAYING:
+				break
 
 
 func _on_slider_change(val: float) -> void:
@@ -93,21 +118,18 @@ func _update_ui() -> void:
 	match state:
 		State.NOT_READY:
 			_disable_buttons()
-			progress_bar.indeterminate = false
 			progress_bar.max_value = 100
 			progress_bar.value = 0
 			error_bg.visible = false
 			progress_label.text = "Waiting for input..."
 		State.ERROR:
 			_disable_buttons()
-			progress_bar.indeterminate = false
 			progress_bar.max_value = 100
 			progress_bar.value = 0
 			error_bg.visible = true
 			progress_label.text = error
 		State.READY:
 			_ready_buttons()
-			progress_bar.indeterminate = false
 			progress_bar.max_value = max_progress
 			progress_bar.value = 0
 			error_bg.visible = false
@@ -115,23 +137,17 @@ func _update_ui() -> void:
 		State.PLAYING:
 			_playing_buttons()
 			progress_bar.max_value = max_progress
-			if indeterminate: 
-				progress_bar.indeterminate = true
-			else: 
-				progress_bar.indeterminate = false
-				progress_bar.value = progress
+			progress_bar.value = progress
 			error_bg.visible = false
 			progress_label.text = str(maxi(0, progress)) + " / " + str(maxi(0, max_progress))
 		State.PAUSED:
 			_paused_buttons()
 			progress_bar.max_value = max_progress
-			progress_bar.indeterminate = false
 			progress_bar.value = progress
 			error_bg.visible = false
 			progress_label.text = str(maxi(0, progress)) + " / " + str(maxi(0, max_progress))
 		State.FINISHED:
 			_finished_buttons()
-			progress_bar.indeterminate = false
 			progress_bar.max_value = max_progress
 			progress_bar.value = max_progress
 			error_bg.visible = false
@@ -141,54 +157,52 @@ func _disable_buttons() -> void:
 	btn_rewind.disabled = true
 	btn_play.text = ICON_PLAY
 	btn_play.disabled = true
-	btn_skip.disabled = true
+	btn_step.disabled = true
+	btn_finish.disabled = true
 
 func _ready_buttons() -> void:
 	btn_rewind.disabled = true
 	btn_play.text = ICON_PLAY
 	btn_play.disabled = false
-	btn_skip.disabled = false
+	btn_step.disabled = false
+	btn_finish.disabled = false
 
 func _playing_buttons() -> void:
 	btn_rewind.disabled = false
-	btn_play.text = icon_pause
+	btn_play.text = ICON_PAUSE
 	btn_play.disabled = false
-	btn_skip.disabled = false
+	btn_step.disabled = false
+	btn_finish.disabled = false
 
 func _paused_buttons() -> void:
 	btn_rewind.disabled = false
 	btn_play.text = ICON_PLAY
 	btn_play.disabled = false
-	btn_skip.disabled = false
+	btn_step.disabled = false
+	btn_finish.disabled = false
 
 func _finished_buttons() -> void:
 	btn_rewind.disabled = false
 	btn_play.text = ICON_PLAY
 	btn_play.disabled = true
-	btn_skip.disabled = true
+	btn_step.disabled = true
+	btn_finish.disabled = true
 
 func _state_enter() -> void:
 	match state:
 		State.READY:
 			_timer = 0
 			progress = 0
-			if indeterminate: 
-				max_progress = 10
 		State.PAUSED:
 			_timer = 0
-			if indeterminate: 
-				max_progress = progress + 10
-		State.PLAYING:
-			if indeterminate: 
-				max_progress = progress + 10
 
 func _state_exit() -> void:
 	pass
 
 func do_reset() -> void:
+	reset.emit()
 	match state:
 		State.PLAYING, State.PAUSED, State.FINISHED:
-			reset.emit()
 			state = State.READY
 			_update_ui()
 
@@ -209,21 +223,31 @@ func do_play() -> void:
 		State.READY, State.PAUSED:
 			state = State.PLAYING
 
-func do_skip() -> void:
+func do_step() -> void:
+	print("Stepping")
+	match state:
+		State.READY, State.PLAYING, State.PAUSED:
+			do_tick()
+			state = State.PAUSED
+
+func do_finish() -> void:
 	match state:
 		State.READY, State.PLAYING, State.PAUSED:
 			if state != State.PLAYING:
 				do_pause_play()
-			while progress < max_progress:
-				do_tick()
+			if state == State.PLAYING:
+				var start := Time.get_ticks_msec()
+				while progress < max_progress:
+					do_tick()
+					var now := Time.get_ticks_msec()
+					if (now - start) > MAX_MS_PER_FRAME:
+						await get_tree().process_frame
+						start = now
 
 func do_tick() -> void:
-	if state != State.PLAYING: return
 	tick.emit(progress)
 	progress += 1
-	if indeterminate:
-		max_progress = progress + 10
-	elif progress >= max_progress:
+	if not indeterminate and progress >= max_progress:
 		_internal_finish()
 	else:
 		_update_ui()
@@ -231,7 +255,6 @@ func do_tick() -> void:
 func declare_finished() -> void:
 	if not indeterminate:
 		push_error("Should be using indeterminate mode if you're going to call declare_finished!")
-	max_progress = progress
 	_internal_finish()
 
 func _internal_finish() -> void:
